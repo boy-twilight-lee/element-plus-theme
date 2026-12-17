@@ -68,6 +68,41 @@
 				disabled
 			/>
 		</el-form-item>
+		<el-form-item label="日期单元格插槽 · 标记每月 15 日">
+			<el-date-picker
+				v-model="deadline"
+				type="date"
+				placeholder="查看每月截止日"
+			>
+				<template #default="cell">
+					<div class="el-date-table-cell">
+						<span
+							:class="[
+								'el-date-table-cell__text',
+								{ 'cp-deadline': cell.text === 15 }
+							]"
+							>{{ cell.text }}</span
+						>
+					</div>
+				</template>
+			</el-date-picker>
+		</el-form-item>
+		<el-form-item label="快捷选项 · 今天或一周后">
+			<el-date-picker
+				v-model="quick"
+				:shortcuts="shortcuts"
+				type="date"
+				placeholder="按快捷选项选日期"
+			/>
+		</el-form-item>
+		<el-form-item label="多日期 · 选择多个活动日">
+			<el-date-picker
+				v-model="sessions"
+				type="dates"
+				placeholder="可选择多个日期"
+				clearable
+			/>
+		</el-form-item>
 	</el-form>
 </template>
 
@@ -94,4 +129,29 @@ const years = ref<[Date, Date] | null>([
 // 起始日期之前的日历单元格展示禁用态。
 const earliestDate = new Date(2026, 10, 23).getTime()
 const disablePastDates = (value: Date) => value.getTime() < earliestDate
+
+// 截止日、快捷日期和多次活动互相独立。
+const deadline = ref<Date | null>(null)
+const quick = ref<Date | null>(null)
+const sessions = ref([defaultDate])
+// 每次使用快捷选项时按本地日历计算，跨月时自动进位。
+const shortcuts = [
+	{ text: '今天', value: () => new Date() },
+	{
+		text: '一周后',
+		value: () => {
+			const today = new Date()
+			today.setDate(today.getDate() + 7)
+			return today
+		}
+	}
+]
 </script>
+
+<style lang="less" scoped>
+.cp-deadline {
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+</style>

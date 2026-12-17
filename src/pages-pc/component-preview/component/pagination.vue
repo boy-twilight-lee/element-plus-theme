@@ -43,6 +43,36 @@
 				disabled
 			/>
 		</el-form-item>
+		<el-form-item label="默认插槽 · 自定义页码说明">
+			<el-pagination
+				v-model:current-page="briefPage"
+				:total="80"
+				layout="prev, slot, next"
+			>
+				<span class="cp-hint">第 {{ briefPage }} / 8 页</span>
+			</el-pagination>
+		</el-form-item>
+		<el-form-item label="文字翻页 · 上一组和下一组">
+			<el-pagination
+				v-model:current-page="textPage"
+				:total="45"
+				prev-text="上一组"
+				next-text="下一组"
+				layout="prev, pager, next"
+			/>
+		</el-form-item>
+		<el-form-item label="背景页码 · 联动当前记录范围">
+			<el-pagination
+				v-model:current-page="rangePage"
+				:total="53"
+				layout="prev, pager, next"
+				background
+			/>
+			<span class="cp-hint"
+				>当前显示第 {{ (rangePage - 1) * 10 + 1 }} 至
+				{{ Math.min(rangePage * 10, 53) }} 条</span
+			>
+		</el-form-item>
 	</el-form>
 </template>
 
@@ -59,4 +89,9 @@ const middlePage = ref(10)
 // 即使禁用也保留双向绑定，满足分页器对受控页码和条数的契约。
 const disabledPage = ref(2)
 const disabledPageSize = ref(10)
+
+// 分别体验自定义页码、文字翻页和末页不足十条的情况。
+const briefPage = ref(3)
+const textPage = ref(2)
+const rangePage = ref(6)
 </script>

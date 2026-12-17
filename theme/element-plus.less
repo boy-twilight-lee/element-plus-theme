@@ -128,6 +128,20 @@
 			margin-right: 2px;
 			.form-field-clear();
 		}
+		.el-input__password {
+			height: var(--app-form-field-icon-size);
+			width: var(--app-form-field-icon-size);
+			.color-transition();
+			&:hover {
+				color: var(--el-color-primary);
+			}
+			each(visible hidden, .(@state) {
+				.password-@{state} {
+					display: flex;
+					.component-icon('./icons/icon-password-@{state}.svg'; var(--app-form-field-icon-size));
+				}
+			});
+		}
 	}
 	&.el-date-editor {
 		--el-date-editor-width: 100%;
@@ -424,6 +438,7 @@
 		}
 		.el-select__prefix {
 			.el-input__prefix-icon {
+				color: var(--el-select-input-color);
 				.form-field-time-icon();
 			}
 		}
@@ -670,12 +685,18 @@ each(radio checkbox, .(@choice) {
 	}
 });
 .el-button {
-	height: 36px;
+	--el-button-size: var(--app-form-field-height);
+	height: var(--el-button-size);
 	padding: 0 12px;
 	border-radius: var(--el-border-radius-base);
 	font-size: var(--el-font-size-base);
 	line-height: var(--app-body-text-line-height);
 	gap: 4px;
+	&.is-circle {
+		width: var(--el-button-size);
+		padding: 0;
+		flex-shrink: 0;
+	}
 	& > .el-icon {
 		min-height: 1em;
 		height: fit-content;
@@ -923,6 +944,15 @@ each(radio checkbox, .(@choice) {
 				display: flex;
 				.el-time-spinner__wrapper {
 					flex: 1;
+					.el-time-spinner__arrow {
+						transition: color 150ms;
+						.component-icon('./icons/icon-select-arrow.svg'; var(--app-form-field-icon-size));
+						&.arrow-up {
+							&::after {
+								transform: rotate(180deg);
+							}
+						}
+					}
 					.el-scrollbar__wrap {
 						@mask: linear-gradient(
 							transparent,
@@ -1056,6 +1086,12 @@ each(radio checkbox, .(@choice) {
 				padding-bottom: 4px;
 				line-height: 1.5;
 				.el-picker-panel__body {
+					.calendar-arrow(@turn) {
+						.component-icon('./icons/icon-select-arrow.svg'; var(--app-form-field-icon-size));
+						&::after {
+							transform: rotate(@turn);
+						}
+					}
 					.nav-button() {
 						height: 24px;
 						width: 24px;
@@ -1066,6 +1102,32 @@ each(radio checkbox, .(@choice) {
 						align-items: center;
 						justify-content: center;
 						.color-transition();
+						& > .el-icon {
+							font-size: var(--app-form-field-icon-size);
+						}
+						&.arrow-left {
+							& > .el-icon {
+								.calendar-arrow(90deg);
+							}
+						}
+						&.arrow-right {
+							& > .el-icon {
+								.calendar-arrow(-90deg);
+							}
+						}
+						&.d-arrow-left,
+						&.d-arrow-right {
+							& > .el-icon {
+								.component-icon('./icons/icon-calendar-year.svg'; var(--app-form-field-icon-size));
+							}
+						}
+						&.d-arrow-left {
+							& > .el-icon {
+								&::after {
+									transform: rotate(180deg);
+								}
+							}
+						}
 						&:not(.is-disabled):not(:disabled) {
 							color: var(--el-datepicker-icon-color);
 							&:hover {
@@ -1114,10 +1176,10 @@ each(radio checkbox, .(@choice) {
 						&:last-child {
 							.el-input {
 								.el-input__wrapper {
-									.component-icon('./icons/icon-time.svg'; 12px);
+									.component-icon('./icons/icon-time.svg'; 14px);
 									&::after {
 										margin: 0 2px 0 4px;
-										color: var(--el-input-icon-color);
+										color: var(--el-text-color-secondary);
 										flex: none;
 									}
 								}
@@ -1164,9 +1226,12 @@ each(radio checkbox, .(@choice) {
 						}
 						& > span {
 							&:not([class]) {
-								font-size: 14px;
+								font-size: var(--app-form-field-icon-size);
 								color: var(--el-text-color-secondary);
 								display: flex;
+								.el-icon {
+									.calendar-arrow(-90deg);
+								}
 							}
 						}
 					}
@@ -1744,7 +1809,6 @@ each(radio checkbox, .(@choice) {
 		justify-content: flex-end;
 		.el-button {
 			--el-button-size: 32px;
-			height: var(--el-button-size);
 			& + .el-button {
 				margin-left: 8px;
 			}
@@ -1905,7 +1969,9 @@ each({
 			justify-content: center;
 			gap: 12px;
 			.el-button {
-				min-width: 88px;
+				&:not(.is-circle) {
+					min-width: 88px;
+				}
 			}
 		}
 	}

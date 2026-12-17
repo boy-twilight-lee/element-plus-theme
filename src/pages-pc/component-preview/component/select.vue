@@ -11,10 +11,9 @@
 				/>
 			</el-select>
 		</el-form-item>
-		<el-form-item label="大号 · 可搜索、清空和滚动">
+		<el-form-item label="可搜索、清空和滚动">
 			<el-select
 				v-model="selectedProjects"
-				size="large"
 				placeholder="请选择实践任务"
 				multiple
 				filterable
@@ -50,12 +49,12 @@
 			<el-select v-model="emptyProject" placeholder="展开查看空态" clearable />
 		</el-form-item>
 		<el-form-item label="禁用 · 单选有值">
-			<el-select :model-value="projects[0]" size="large" disabled>
+			<el-select :model-value="projects[0]" disabled>
 				<el-option :label="projects[0]" :value="projects[0]" />
 			</el-select>
 		</el-form-item>
 		<el-form-item label="禁用 · 多选有值">
-			<el-select :model-value="defaultProjects" size="large" multiple disabled>
+			<el-select :model-value="defaultProjects" multiple disabled>
 				<el-option
 					v-for="option in defaultProjects"
 					:key="option"
@@ -65,7 +64,55 @@
 			</el-select>
 		</el-form-item>
 		<el-form-item label="禁用 · 占位提示">
-			<el-select size="large" placeholder="请选择实践任务" disabled />
+			<el-select placeholder="请选择实践任务" disabled />
+		</el-form-item>
+		<el-form-item label="选中标签插槽 · 显示场地和位置">
+			<el-select v-model="venue" placeholder="选择活动场地" clearable>
+				<template #label="{ label, value }">
+					{{ label }} · {{ value }}
+				</template>
+				<el-option
+					v-for="place in venues"
+					:key="place.location"
+					:label="place.name"
+					:value="place.location"
+				/>
+			</el-select>
+		</el-form-item>
+		<el-form-item label="可创建选项 · 输入自定义标签后按回车">
+			<el-select
+				v-model="tags"
+				:reserve-keyword="false"
+				placeholder="输入或选择标签"
+				multiple
+				filterable
+				allow-create
+				default-first-option
+				clearable
+			>
+				<el-option
+					v-for="tag in ['摄影', '讲解', '调研']"
+					:key="tag"
+					:value="tag"
+				/>
+			</el-select>
+		</el-form-item>
+		<el-form-item label="下拉面板插槽 · 最多报名两项">
+			<el-select
+				v-model="limited"
+				:multiple-limit="2"
+				placeholder="选择报名项目"
+				multiple
+				clearable
+			>
+				<template #header>当前可选 {{ projects.length }} 项</template>
+				<el-option v-for="name in projects" :key="name" :value="name" />
+				<template #footer>
+					<el-button type="primary" link @click="limited = []"
+						>清空已选（{{ limited.length }}/2）</el-button
+					>
+				</template>
+			</el-select>
 		</el-form-item>
 	</el-form>
 </template>
@@ -91,4 +138,15 @@ const selectedProjects = ref([...defaultProjects])
 const emptyProject = ref('')
 // 预选三项，悬停折叠标签时查看完整列表。
 const collapsed = ref(projects.slice(0, 3))
+
+// 选中场地后通过标签插槽补充位置。
+const venues = [
+	{ name: '校史馆', location: '东区' },
+	{ name: '图书馆', location: '北区' },
+	{ name: '社区服务中心', location: '校外' }
+]
+const venue = ref(venues[0].location)
+// 自定义标签与限额报名分别保存选择结果。
+const tags = ref(['摄影'])
+const limited = ref([projects[0]])
 </script>

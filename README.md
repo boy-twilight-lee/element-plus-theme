@@ -93,6 +93,29 @@ import './styles/element-plus.less'
 | 警告消息图标                 | `--app-message-warning-color`                                             |
 | 对话框、抽屉分隔线           | `--app-modal-divider`                                                     |
 
+## 使用图标插槽
+
+按钮支持 `#icon`，图标和文字会自动居中并留出间距。只放图标时，添加 `circle` 即可得到圆形按钮。下面的 `Plus` 来自 `@element-plus/icons-vue`。
+
+```vue
+<el-button type="primary">
+	<template #icon><plus /></template>
+	新建任务
+</el-button>
+```
+
+密码输入框使用 Element Plus 2.14.5 的 `#password-icon` 插槽。组件负责切换显隐状态，主题通过 `password-visible` 和 `password-hidden` 显示配套图标。省略插槽时保留 Element Plus 自带的图标。
+
+```vue
+<el-input v-model="password" type="password" show-password>
+	<template #password-icon="{ visible }">
+		<i :class="visible ? 'password-visible' : 'password-hidden'" />
+	</template>
+</el-input>
+```
+
+时间下拉的前置时钟、时分秒调整箭头和日历翻页箭头随主题生效，无需另写插槽。
+
 ## 组件预览与发布
 
 `pnpm dev` 启动 [component-preview](src/pages-pc/component-preview)，可切换红蓝主题、操作组件和重置示例。预览页通过 `theme/preview.less` 同时加载两套变量，蓝色使用根节点类 `element-plus-theme-blue`。这个切换逻辑只用于预览。

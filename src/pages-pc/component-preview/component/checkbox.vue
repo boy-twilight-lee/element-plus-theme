@@ -29,6 +29,37 @@
 				部分选中
 			</el-checkbox>
 		</el-form-item>
+		<el-form-item label="按钮组 · 多选活动日">
+			<el-checkbox-group v-model="days">
+				<el-checkbox-button
+					v-for="day in ['周五', '周六', '周日']"
+					:key="day"
+					:value="day"
+					>{{ day }}</el-checkbox-button
+				>
+			</el-checkbox-group>
+		</el-form-item>
+		<el-form-item label="默认插槽 · 附件与格式">
+			<el-checkbox-group v-model="attachments">
+				<el-checkbox value="report" border>
+					<template #default>报告 <span class="cp-hint">PDF</span></template>
+				</el-checkbox>
+				<el-checkbox value="image" border>
+					<template #default>照片 <span class="cp-hint">JPG</span></template>
+				</el-checkbox>
+			</el-checkbox-group>
+		</el-form-item>
+		<el-form-item label="自定义选中值 · 同步订阅状态">
+			<div class="cp-row">
+				<el-checkbox
+					v-model="subscription"
+					true-value="已订阅"
+					false-value="未订阅"
+					>接收提醒</el-checkbox
+				>
+				<span class="cp-hint">{{ subscription }}</span>
+			</div>
+		</el-form-item>
 	</el-form>
 </template>
 
@@ -38,4 +69,9 @@ import { ref } from 'vue'
 const selected = ref(['report'])
 // 选满两项后，剩余选项自动禁用。
 const activities = ref(['volunteer'])
+
+// 活动日与附件支持多选，订阅直接绑定业务状态文字。
+const days = ref(['周六', '周日'])
+const attachments = ref(['report'])
+const subscription = ref('未订阅')
 </script>

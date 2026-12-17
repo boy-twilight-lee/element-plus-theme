@@ -29,11 +29,64 @@
 				<el-table-column prop="points" label="积分" min-width="60" />
 			</el-table>
 		</el-form-item>
+		<el-form-item label="表头与单元格插槽 · 状态标签">
+			<el-table :data="rows" stripe>
+				<el-table-column type="index" label="序号" width="76" />
+				<el-table-column prop="name" label="实践任务" min-width="160" />
+				<el-table-column min-width="130">
+					<template #header>
+						<span class="cp-icon-label">
+							<el-icon>
+								<icon-clock />
+							</el-icon>
+							<span>进度</span>
+						</span>
+					</template>
+					<template #default="{ row }">
+						<el-tag :type="row.status === '已结束' ? 'success' : 'primary'">{{
+							row.status
+						}}</el-tag>
+					</template>
+				</el-table-column>
+			</el-table>
+		</el-form-item>
+		<el-form-item label="展开行插槽 · 查看任务详情">
+			<el-table :data="rows" :expand-row-keys="expandedRows" row-key="name">
+				<el-table-column type="expand">
+					<template #default="{ row }">
+						<span
+							>「{{ row.name }}」当前{{ row.status }}，完成后可获
+							{{ row.points }} 积分。</span
+						>
+					</template>
+				</el-table-column>
+				<el-table-column prop="name" label="实践任务" />
+				<el-table-column prop="points" label="积分" />
+			</el-table>
+		</el-form-item>
+		<el-form-item label="筛选与空状态插槽 · 清空搜索">
+			<el-input
+				v-model="keyword"
+				placeholder="按任务名称筛选，试试输入“摄影”"
+				clearable
+			/>
+			<el-table :data="filteredRows">
+				<el-table-column prop="name" label="任务名称" />
+				<el-table-column prop="points" label="积分" />
+				<template #empty
+					>没有匹配的任务
+					<el-button type="primary" link @click="keyword = ''"
+						>清空筛选</el-button
+					>
+				</template>
+			</el-table>
+		</el-form-item>
 	</el-form>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { Clock as IconClock } from '@element-plus/icons-vue'
 // 用多行真实长度的示例文本对照表头、分隔线和行悬停背景。
 const rows = [
 	{ name: '社区志愿服务', status: '进行中', points: 12 },
@@ -46,4 +99,11 @@ const selectedCount = ref(0)
 const onSelectionChange = (selection: typeof rows) => {
 	selectedCount.value = selection.length
 }
+
+// 首行默认展开，筛选条件只影响下方表格。
+const expandedRows = [rows[0].name]
+const keyword = ref('')
+const filteredRows = computed(() =>
+	rows.filter((row) => row.name.includes(keyword.value.trim()))
+)
 </script>

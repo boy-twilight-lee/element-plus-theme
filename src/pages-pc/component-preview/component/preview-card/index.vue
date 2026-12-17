@@ -4,7 +4,9 @@
 			<h1>{{ item.label }}</h1>
 			<span class="cp-name">{{ item.name }}</span>
 			<el-button type="primary" link @click="revision++">
-				<el-icon><icon-refresh-right /></el-icon>
+				<template #icon>
+					<icon-refresh-right />
+				</template>
 				重置示例
 			</el-button>
 		</div>
