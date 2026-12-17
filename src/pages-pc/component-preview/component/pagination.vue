@@ -78,8 +78,7 @@ const middlePage = ref(10)
 const disabledPage = ref(2)
 const disabledPageSize = ref(10)
 
-// 分别体验自定义页码、文字翻页和末页不足十条的情况。
+// 自定义页码与文字翻页分别维护当前页。
 const briefPage = ref(3)
 const textPage = ref(2)
-const rangePage = ref(6)
 </script>

@@ -19,12 +19,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, Component } from 'vue'
+import { ref } from 'vue'
+import type { Component } from 'vue'
 import { RefreshRight as IconRefreshRight } from '@element-plus/icons-vue'
 import { PreviewItem } from '@/pages-pc/component-preview/constants'
-
 const props = defineProps<{ item: PreviewItem }>()
-
 // 所有示例随页面同步加载，切换目录时只挂载选中的组件。
 const demos = import.meta.glob<Component>('../*.vue', {
 	eager: true,
