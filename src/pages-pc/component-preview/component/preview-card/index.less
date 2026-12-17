@@ -1,0 +1,119 @@
+.cp-content {
+	overflow: hidden;
+	padding: 24px;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 20px;
+	.cp-detail-head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		h1 {
+			margin: 0;
+			font-size: 22px;
+			font-weight: 600;
+			line-height: 32px;
+		}
+		.cp-name {
+			font-size: 14px;
+			color: var(--el-text-color-secondary);
+		}
+		.el-button {
+			margin-left: auto;
+			.el-icon {
+				margin-right: 5px;
+			}
+		}
+	}
+	.cp-stage {
+		background-color: var(--el-color-white);
+		border: 1px solid var(--el-border-color-light);
+		border-radius: 16px;
+		flex: 1;
+		.cp-demos {
+			padding: 24px;
+			font-size: 14px;
+			line-height: 1.5;
+			color: var(--el-text-color-regular);
+			&:deep(.el-form--label-top) {
+				max-width: 560px;
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+				&:has(.el-table, .el-pagination) {
+					max-width: none;
+				}
+				.el-form-item {
+					margin-bottom: 0;
+					.el-form-item__label {
+						height: auto;
+						margin-bottom: 9px;
+						font-size: 13px;
+						line-height: 20px;
+						color: var(--el-text-color-secondary);
+					}
+					.el-form-item__content {
+						line-height: normal;
+					}
+				}
+				.el-divider--horizontal {
+					margin: 10px 0;
+				}
+			}
+			&:deep(.cp-stack) {
+				max-width: 800px;
+				display: flex;
+				flex-direction: column;
+				gap: 24px;
+				.cp-cell {
+					.cp-caption {
+						margin-bottom: 9px;
+						font-size: 13px;
+						line-height: 20px;
+						color: var(--el-text-color-secondary);
+						display: block;
+					}
+					.el-progress {
+						& + .el-progress {
+							margin-top: 8px;
+						}
+					}
+				}
+			}
+			&:deep(.cp-row),
+			&:deep(.prev-row) {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 10px;
+				.el-button {
+					& + .el-button {
+						margin-left: 0;
+					}
+				}
+			}
+			&:deep(.cp-hint) {
+				font-size: 13px;
+				color: var(--el-text-color-secondary);
+			}
+		}
+	}
+	@media (max-width: 800px) {
+		padding: 12px;
+		gap: 8px;
+		.cp-stage {
+			.cp-demos {
+				padding: 16px;
+			}
+		}
+		.cp-detail-head {
+			h1 {
+				font-size: 18px;
+			}
+			.cp-name {
+				font-size: 12px;
+			}
+		}
+	}
+}

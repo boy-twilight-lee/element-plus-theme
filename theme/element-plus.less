@@ -1,68 +1,3 @@
-@theme-colors: {
-	theme-primary: #a61b2b;
-	status-success: #4a9e5c;
-	status-warning: #d08a1e;
-	status-danger: #c0392b;
-	status-info: #8c7a72;
-};
-:root {
-	--app-text-primary-rgb: 64, 45, 40;
-	--el-text-color-primary: rgb(var(--app-text-primary-rgb));
-	--el-text-color-regular: #50413c;
-	--el-text-color-secondary: #76635c;
-	--el-text-color-placeholder: #9d8981;
-	--el-text-color-disabled: #c5b6af;
-	--el-bg-color-page: #faf7f2;
-	--el-fill-color: #f7f2f2;
-	--el-fill-color-light: #fbf6f5;
-	--el-fill-color-lighter: #fcf9f7;
-	--el-fill-color-extra-light: #fdfbf9;
-	--el-fill-color-dark: #f0e7e2;
-	--el-fill-color-darker: #ebe0da;
-	--el-overlay-color-lighter: rgba(0, 0, 0, 0.6);
-	--el-border-color: #e8d9d9;
-	--el-border-color-light: #f0e5e4;
-	--el-border-color-lighter: #f6eeec;
-	--el-border-color-extra-light: #fbf5f3;
-	--el-border-color-dark: #ddcec7;
-	--el-border-color-darker: #d4c4bd;
-	--el-border-radius-base: 8px;
-	--el-border-radius-small: 6px;
-	--el-transition-duration: 220ms;
-	--el-transition-duration-fast: 150ms;
-	--app-body-text-line-height: 22px;
-	--app-panel-shadow-rgb: 58, 34, 28;
-	--app-form-field-height: 36px;
-	--app-form-field-padding-x: 12px;
-	--app-form-field-icon-size: 16px;
-	--app-form-field-border: #e5d7d0;
-	--app-form-field-focus-shadow: 0 0 6px rgba(var(--el-color-primary-rgb), 0.5);
-	--app-form-field-disabled-bg: #faf5f6;
-	--app-form-field-disabled-border: #eee3de;
-	--app-choice-border: #c7b5b4;
-	--app-choice-disabled-bg: #fbf6f2;
-	--app-select-text: var(--el-text-color-primary);
-	--app-select-tag-bg: hsl(
-		hue(extract(@theme-colors[theme-primary], 1)),
-		33%,
-		94%
-	);
-	--app-select-tag-disabled-bg: #ede4e4;
-	--app-select-tag-disabled-text: #73615d;
-	--app-select-empty-color: #998b86;
-	--app-option-hover-bg: #faf1f2;
-	--app-option-selected-bg: var(--el-color-primary-light-9);
-	--app-table-header-bg: #f9f4ee;
-	--app-table-border: #f3ebe4;
-	--app-table-row-hover-bg: #fcfaf7;
-	--app-pagination-disabled-color: #d3c7c3;
-	--app-datepicker-off-text: #cfc2bc;
-	--app-datepicker-divider: #f4ebe6;
-	--app-message-warning-color: #b8770f;
-	--app-modal-divider: #f4eeeb;
-	--app-scrollbar-thumb-color: #998b86;
-	.theme-palette(@theme-colors);
-}
 .theme-palette(@colors) {
 	each({
 		primary: theme-primary;
@@ -1960,7 +1895,6 @@ each({
 				align-items: center;
 				justify-content: center;
 				&:hover {
-				
 					color: var(--el-color-primary);
 				}
 				.el-icon {

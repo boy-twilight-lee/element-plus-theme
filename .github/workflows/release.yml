@@ -1,0 +1,29 @@
+name: Publish themes
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:red
+      - run: pnpm build:blue
+      - run: zip -qr ../../element-plus-red.zip element-plus.less icons
+        working-directory: dist/red
+      - run: zip -qr ../../element-plus-blue.zip element-plus.less icons
+        working-directory: dist/blue
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" element-plus-red.zip element-plus-blue.zip --verify-tag --title "Element Plus 主题 $GITHUB_REF_NAME" --notes "按颜色选择一个压缩包。将 element-plus.less 和 icons/ 放在同一目录，在 Element Plus 默认样式之后引入 element-plus.less。[在线预览](https://boy-twilight-lee.github.io/element-plus-theme/)"

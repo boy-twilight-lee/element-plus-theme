@@ -5,28 +5,15 @@
 	"type": "module",
 	"repository": "github:boy-twilight-lee/element-plus-theme",
 	"homepage": "https://boy-twilight-lee.github.io/element-plus-theme/",
-	"files": [
-		"theme"
-	],
-	"style": "./theme/index.css",
-	"exports": {
-		".": "./theme/index.css",
-		"./index.css": "./theme/index.css",
-		"./index.less": "./theme/element-plus-light.less",
-		"./base.less": "./theme/element-plus.less",
-		"./icons/*": "./theme/icons/*"
-	},
-	"peerDependencies": {
-		"element-plus": "2.14.5"
-	},
 	"packageManager": "pnpm@10.32.1",
 	"scripts": {
 		"dev": "vite",
-		"build:theme": "lessc theme/element-plus-light.less theme/index.css",
+		"build:red": "node scripts/build-theme.mjs red",
+		"build:blue": "node scripts/build-theme.mjs blue",
 		"typecheck": "vue-tsc --noEmit",
-		"build": "pnpm build:theme && pnpm typecheck && vite build",
-		"preview": "vite preview",
-		"prepack": "pnpm build:theme"
+		"build:preview": "pnpm typecheck && vite build",
+		"build": "pnpm build:red && pnpm build:blue && pnpm build:preview",
+		"preview": "vite preview"
 	},
 	"devDependencies": {
 		"@element-plus/icons-vue": "2.3.2",
@@ -40,5 +27,6 @@
 		"vite": "6.4.6",
 		"vue": "3.5.45",
 		"vue-tsc": "3.3.14"
-	}
+	},
+	"private": true
 }
