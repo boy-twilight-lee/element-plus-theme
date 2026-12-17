@@ -67,7 +67,6 @@
 .form-field-tag-colors() {
 	--el-tag-bg-color: var(--app-select-tag-bg);
 	--el-tag-text-color: var(--app-select-tag-text, var(--el-text-color-regular));
-	--el-tag-hover-color: var(--el-border-color);
 }
 .form-field-tag() {
 	--el-tag-font-size: 14px;
@@ -96,7 +95,23 @@
 	transition:
 		transform 0.18s,
 		color 0.15s;
-	.component-icon('./icons/icon-select-arrow.svg'; @size);
+	.component-icon('./icons/icon-arrow.svg'; @size);
+}
+.nav-arrow(@direction; @double: false) {
+	@asset: if(
+		@double,
+		'./icons/icon-double-arrow.svg',
+		'./icons/icon-arrow.svg'
+	);
+	.component-icon(@asset; var(--app-form-field-icon-size));
+	&::after {
+		& when (@double = false) {
+			transform: rotate(if(@direction = left, 90deg, -90deg));
+		}
+		& when (@double = true) and (@direction = left) {
+			transform: rotate(180deg);
+		}
+	}
 }
 .form-field-time-icon() {
 	height: var(--app-form-field-icon-size);
@@ -311,12 +326,17 @@
 		.el-input-number__decrease {
 			top: 50%;
 			height: auto;
-			.step-icon(down);
+			.step-icon(arrow);
 		}
 		.el-input-number__increase {
 			bottom: 50%;
 			height: auto;
-			.step-icon(up);
+			.step-icon(arrow);
+			.el-icon {
+				&::after {
+					transform: rotate(180deg);
+				}
+			}
 		}
 	}
 	&.is-disabled {
@@ -413,6 +433,17 @@
 		.el-range-input {
 			--el-disabled-text-color: var(--el-text-color-regular);
 			--el-text-color-placeholder: var(--el-text-color-disabled);
+		}
+	}
+}
+.el-tag {
+	.el-tag__close {
+		--el-tag-hover-color: transparent;
+		&:hover {
+			color: var(--el-tag-text-color);
+		}
+		.el-icon {
+			.component-icon('./icons/icon-close.svg'; 10px);
 		}
 	}
 }
@@ -787,7 +818,7 @@ each(radio checkbox, .(@choice) {
 	.el-tree-node__expand-icon {
 		padding: 4px;
 		font-size: var(--app-form-field-icon-size);
-		.component-icon('./icons/icon-select-arrow.svg'; 1em);
+		.component-icon('./icons/icon-arrow.svg'; 1em);
 		&::after {
 			transform: rotate(-90deg);
 		}
@@ -810,13 +841,12 @@ each(radio checkbox, .(@choice) {
 			}
 		}
 	}
-	each(prev next, .(@direction) {
-		.btn-@{direction} {
+	each(prev next, .(@action) {
+		.btn-@{action} {
 			.page-btn();
 			.el-icon {
-				font-size: 20px;
 				display: flex;
-				.component-icon('./icons/icon-pagination-@{direction}.svg'; 1em);
+				.nav-arrow(if(@action = prev, left, right));
 			}
 		}
 	});
@@ -826,6 +856,23 @@ each(radio checkbox, .(@choice) {
 		gap: 8px;
 		li {
 			.page-btn();
+			&.more {
+				&.is-disabled,
+				&:not(:hover):not(:focus-visible) {
+					.component-icon('./icons/icon-more.svg'; var(--app-form-field-icon-size));
+				}
+				&:not(.is-disabled) {
+					&:hover,
+					&:focus-visible {
+						&.btn-quickprev {
+							.nav-arrow(left; true);
+						}
+						&.btn-quicknext {
+							.nav-arrow(right; true);
+						}
+					}
+				}
+			}
 			&.is-active {
 				background-color: var(--el-color-primary);
 				color: var(--el-color-white);
@@ -833,6 +880,10 @@ each(radio checkbox, .(@choice) {
 		}
 	}
 	&.is-background {
+		.btn-prev,
+		.btn-next {
+			--el-text-color-placeholder: var(--el-pagination-button-disabled-color);
+		}
 		.el-pager {
 			--el-text-color-placeholder: var(--el-pagination-button-color);
 			--el-disabled-bg-color: var(--el-pagination-button-bg-color);
@@ -946,7 +997,7 @@ each(radio checkbox, .(@choice) {
 					flex: 1;
 					.el-time-spinner__arrow {
 						transition: color 150ms;
-						.component-icon('./icons/icon-select-arrow.svg'; var(--app-form-field-icon-size));
+						.component-icon('./icons/icon-arrow.svg'; var(--app-form-field-icon-size));
 						&.arrow-up {
 							&::after {
 								transform: rotate(180deg);
@@ -1086,12 +1137,6 @@ each(radio checkbox, .(@choice) {
 				padding-bottom: 4px;
 				line-height: 1.5;
 				.el-picker-panel__body {
-					.calendar-arrow(@turn) {
-						.component-icon('./icons/icon-select-arrow.svg'; var(--app-form-field-icon-size));
-						&::after {
-							transform: rotate(@turn);
-						}
-					}
 					.nav-button() {
 						height: 24px;
 						width: 24px;
@@ -1105,29 +1150,18 @@ each(radio checkbox, .(@choice) {
 						& > .el-icon {
 							font-size: var(--app-form-field-icon-size);
 						}
-						&.arrow-left {
-							& > .el-icon {
-								.calendar-arrow(90deg);
-							}
-						}
-						&.arrow-right {
-							& > .el-icon {
-								.calendar-arrow(-90deg);
-							}
-						}
-						&.d-arrow-left,
-						&.d-arrow-right {
-							& > .el-icon {
-								.component-icon('./icons/icon-calendar-year.svg'; var(--app-form-field-icon-size));
-							}
-						}
-						&.d-arrow-left {
-							& > .el-icon {
-								&::after {
-									transform: rotate(180deg);
+						each(left right, .(@direction) {
+							&.arrow-@{direction} {
+								& > .el-icon {
+									.nav-arrow(@direction);
 								}
 							}
-						}
+							&.d-arrow-@{direction} {
+								& > .el-icon {
+									.nav-arrow(@direction; true);
+								}
+							}
+						});
 						&:not(.is-disabled):not(:disabled) {
 							color: var(--el-datepicker-icon-color);
 							&:hover {
@@ -1230,7 +1264,7 @@ each(radio checkbox, .(@choice) {
 								color: var(--el-text-color-secondary);
 								display: flex;
 								.el-icon {
-									.calendar-arrow(-90deg);
+									.nav-arrow(right);
 								}
 							}
 						}
@@ -1711,7 +1745,7 @@ each(radio checkbox, .(@choice) {
 							&.arrow-right {
 								transform: rotate(-90deg);
 								font-size: var(--app-form-field-icon-size);
-								.component-icon('./icons/icon-select-arrow.svg'; var(--app-form-field-icon-size));
+								.component-icon('./icons/icon-arrow.svg'; var(--app-form-field-icon-size));
 							}
 						}
 					}
@@ -1944,7 +1978,7 @@ each({
 				}
 				.el-icon {
 					color: inherit;
-					.component-icon('./icons/icon-modal-close.svg'; 1em);
+					.component-icon('./icons/icon-close.svg'; 1em);
 				}
 			}
 		}

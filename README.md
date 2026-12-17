@@ -116,6 +116,10 @@ import './styles/element-plus.less'
 
 时间下拉的前置时钟、时分秒调整箭头和日历翻页箭头随主题生效，无需另写插槽。
 
+分页器与日历共用 `icon-arrow.svg` 和 `icon-double-arrow.svg`。单箭头翻一页，悬停或用键盘聚焦省略号（`icon-more.svg`）时显示双箭头，每次翻动 `pager-count - 2` 页。数字输入框的上下箭头共用 `icon-number-arrow.svg`，通过旋转区分方向。
+
+标签、对话框和抽屉共用 `icon-close.svg`。升级到 v1.0.3 时，请同步更新 Less 和图标目录。若业务代码直接引用旧图标，请同步更新文件名。
+
 ## 组件预览与发布
 
 `pnpm dev` 启动 [component-preview](src/pages-pc/component-preview)，可切换红蓝主题、操作组件和重置示例。预览页通过 `theme/preview.less` 同时加载两套变量，蓝色使用根节点类 `element-plus-theme-blue`。这个切换逻辑只用于预览。

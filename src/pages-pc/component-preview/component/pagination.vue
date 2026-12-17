@@ -25,7 +25,7 @@
 				layout="total, sizes, jumper"
 			/>
 		</el-form-item>
-		<el-form-item label="省略页码 · 当前页居中">
+		<el-form-item label="快速翻页 · 悬停省略号显示双箭头">
 			<el-pagination
 				v-model:current-page="middlePage"
 				:total="200"
@@ -61,18 +61,6 @@
 				layout="prev, pager, next"
 			/>
 		</el-form-item>
-		<el-form-item label="背景页码 · 联动当前记录范围">
-			<el-pagination
-				v-model:current-page="rangePage"
-				:total="53"
-				layout="prev, pager, next"
-				background
-			/>
-			<span class="cp-hint"
-				>当前显示第 {{ (rangePage - 1) * 10 + 1 }} 至
-				{{ Math.min(rangePage * 10, 53) }} 条</span
-			>
-		</el-form-item>
 	</el-form>
 </template>
 
@@ -84,7 +72,7 @@ const lastPage = ref(10)
 // 跳转与每页条数共用独立分页状态。
 const detailPage = ref(2)
 const pageSize = ref(10)
-// 中间页用于比较选中、悬停与省略按钮。
+// 从中间页开始，同时展示前后两个快速翻页按钮。
 const middlePage = ref(10)
 // 即使禁用也保留双向绑定，满足分页器对受控页码和条数的契约。
 const disabledPage = ref(2)
