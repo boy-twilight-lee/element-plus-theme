@@ -1,15 +1,18 @@
 <template>
 	<div class="cp-side">
-		<a
-			class="cp-repo"
-			href="https://github.com/boy-twilight-lee/element-plus-theme#readme"
-			target="_blank"
-			rel="noopener"
-		>
-			<el-icon><icon-box /></el-icon>
-			Element Plus 主题
-			<el-icon><icon-top-right /></el-icon>
-		</a>
+		<div class="cp-brand">
+			<i class="cp-logo" />
+			Element Plus 主题包
+			<a
+				class="cp-repo"
+				href="https://github.com/boy-twilight-lee/element-plus-theme#readme"
+				title="查看主题仓库和使用说明"
+				target="_blank"
+				rel="noopener"
+			>
+				<img src="/octicons/mark-github.svg" alt="GitHub 主题仓库" />
+			</a>
+		</div>
 		<el-segmented
 			v-model="theme"
 			:options="THEME_OPTIONS"
@@ -54,10 +57,6 @@
 </template>
 
 <script setup lang="ts">
-import {
-	Box as IconBox,
-	TopRight as IconTopRight
-} from '@element-plus/icons-vue'
 import { useColorMode, useMediaQuery } from '@vueuse/core'
 import {
 	PREVIEW_GROUPS,
