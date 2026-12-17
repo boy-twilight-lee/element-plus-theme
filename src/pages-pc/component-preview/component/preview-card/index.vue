@@ -10,21 +10,24 @@
 		</div>
 		<el-scrollbar :key="revision" class="cp-stage">
 			<div class="cp-demos">
-				<component :is="demo" />
+				<component :is="demos[`../${item.id}.vue`]" />
 			</div>
 		</el-scrollbar>
 	</div>
 </template>
 
 <script setup lang="ts">
-import { ref, defineAsyncComponent } from 'vue'
+import { ref, Component } from 'vue'
 import { RefreshRight as IconRefreshRight } from '@element-plus/icons-vue'
 import { PreviewItem } from '@/pages-pc/component-preview/constants'
 
 const props = defineProps<{ item: PreviewItem }>()
 
-// 每张卡片只加载当前目录项的示例，主题切换复用已挂载的实例。
-const demo = defineAsyncComponent(() => import(`../${props.item.id}.vue`))
+// 所有示例随页面同步加载，切换目录时只挂载选中的组件。
+const demos = import.meta.glob<Component>('../*.vue', {
+	eager: true,
+	import: 'default'
+})
 // 重置时一起恢复演示的初始值和滚动位置。
 const revision = ref(0)
 </script>
