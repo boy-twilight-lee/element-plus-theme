@@ -1,8 +1,12 @@
 # Element Plus 主题包
 
-适用于 Vue 3、Element Plus 2.14.5 和 Less 4 的桌面主题，提供红、蓝两套配色。
+适用于 Vue 3 和 Less 4 的桌面主题，提供红、蓝两套配色。
 
 [在线预览 33 个组件](https://boy-twilight-lee.github.io/element-plus-theme/) · [下载红色主题](https://github.com/boy-twilight-lee/element-plus-theme/releases/latest/download/element-plus-red.zip) · [下载蓝色主题](https://github.com/boy-twilight-lee/element-plus-theme/releases/latest/download/element-plus-blue.zip)
+
+## 版本兼容性
+
+主题包 **v1.0.5** 适配 **Element Plus 2.14.5**。如果项目使用较旧的 Element Plus，建议先升级到 2.14.5，再引入主题。其他版本的组件结构和样式可能有差异，接入后请检查项目中常用组件的显示效果。
 
 ## 使用
 
