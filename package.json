@@ -1,0 +1,43 @@
+{
+	"name": "@boy-twilight-lee/element-plus-theme",
+	"version": "1.0.0",
+	"description": "Element Plus 红蓝双主题与组件预览",
+	"type": "module",
+	"repository": "github:boy-twilight-lee/element-plus-theme",
+	"homepage": "https://boy-twilight-lee.github.io/element-plus-theme/",
+	"files": [
+		"theme"
+	],
+	"style": "./theme/index.css",
+	"exports": {
+		".": "./theme/index.css",
+		"./index.css": "./theme/index.css",
+		"./index.less": "./theme/element-plus-light.less",
+		"./base.less": "./theme/element-plus.less",
+		"./icons/*": "./theme/icons/*"
+	},
+	"peerDependencies": {
+		"element-plus": "2.14.5"
+	},
+	"packageManager": "pnpm@10.32.1",
+	"scripts": {
+		"dev": "vite",
+		"build:theme": "lessc theme/element-plus-light.less theme/index.css",
+		"typecheck": "vue-tsc --noEmit",
+		"build": "pnpm build:theme && pnpm typecheck && vite build",
+		"preview": "vite preview",
+		"prepack": "pnpm build:theme"
+	},
+	"devDependencies": {
+		"@element-plus/icons-vue": "2.3.2",
+		"@types/node": "20.19.43",
+		"@vitejs/plugin-vue": "6.0.10",
+		"@vueuse/core": "14.4.0",
+		"element-plus": "2.14.5",
+		"less": "4.9.1",
+		"typescript": "5.9.3",
+		"vite": "6.4.6",
+		"vue": "3.5.45",
+		"vue-tsc": "3.3.14"
+	}
+}
