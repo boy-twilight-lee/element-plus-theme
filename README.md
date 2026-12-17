@@ -41,16 +41,14 @@ import './styles/element-plus.less'
 
 ### 变量与重置样式如何组合
 
-`theme/var-red.less` 和 `theme/var-blue.less` 分别提供一套完整变量。`theme/element-plus.less` 是两种颜色共享的色阶生成逻辑和组件重置规则。**源码需要组合，业务项目直接使用 dist 中的成品。**
+`theme/var-red.less` 和 `theme/var-blue.less` 分别提供一套完整变量。`theme/element-plus.less` 包含两种颜色共用的组件重置规则，`theme/palette.less` 负责生成色阶。**源码需要组合，业务项目直接使用 dist 中的成品。**
 
-构建脚本把选中的变量放入 `:root`，在后面拼接公共规则，校验 Less 能否编译，再将 `theme/icons/` 复制到成品旁边。生成的 `element-plus.less` 已包含全部规则，没有对源码目录的 `@import` 依赖。
+构建脚本把所选变量文件中的色阶导入替换成实际代码，再拼接公共规则，校验 Less 能否编译，再将 `theme/icons/` 复制到成品旁边。生成的 `element-plus.less` 已包含全部规则，没有对源码目录的 `@import` 依赖。
 
 在本仓库中用 Less 表达同样的红色组合如下。蓝色只需将第一处文件名换成 `var-blue.less`。
 
 ```less
-:root {
-	@import './var-red.less';
-}
+@import './var-red.less';
 @import './element-plus.less';
 ```
 
@@ -97,6 +95,6 @@ import './styles/element-plus.less'
 
 ## 组件预览与发布
 
-`pnpm dev` 启动 [component-preview](src/pages-pc/component-preview)，可切换红蓝主题、操作组件和重置示例。预览页通过 `theme/preview.less` 同时加载两套变量，蓝色使用根节点类 `element-plus-theme-light`。这个切换逻辑只用于预览。
+`pnpm dev` 启动 [component-preview](src/pages-pc/component-preview)，可切换红蓝主题、操作组件和重置示例。预览页通过 `theme/preview.less` 同时加载两套变量，蓝色使用根节点类 `element-plus-theme-blue`。这个切换逻辑只用于预览。
 
 `pnpm build` 生成两份单色主题并检查类型，将静态页面输出到 `site/`。`pnpm preview` 可在本地检查站点。推送到 main 时 GitHub Actions 更新 Pages，推送 v 开头的版本标签时发布两份 ZIP。

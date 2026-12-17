@@ -1,7 +1,8 @@
+@import './var-red.less';
+@import (reference) './var-blue.less';
 :root {
-	@import './var-red.less';
-	&.element-plus-theme-light {
-		@import './var-blue.less';
+	&.element-plus-theme-blue {
+		.theme-blue();
 	}
 }
 @import './element-plus.less';

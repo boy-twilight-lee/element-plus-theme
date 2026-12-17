@@ -1,22 +1,3 @@
-.theme-palette(@colors) {
-	each({
-		primary: theme-primary;
-		success: status-success;
-		warning: status-warning;
-		danger: status-danger;
-		error: status-danger;
-		info: status-info;
-	}, .(@tone, @type) {
-		@scale: @colors[$@tone];
-		@color: extract(@scale, 1);
-		--el-color-@{type}: @color;
-		--el-color-@{type}-rgb: red(@color), green(@color), blue(@color);
-		--el-color-@{type}-dark-2: if(iscolor(@scale), shade(@color, 20%), extract(@scale, 2));
-		each(3 5 7 8 9, .(@step, @key, @index) {
-			--el-color-@{type}-light-@{step}: if(iscolor(@scale), tint(@color, (@step * 10%)), extract(@scale, (@index + 2)));
-		});
-	});
-}
 .color-transition(@duration: 0.14s) {
 	transition:
 		background-color @duration,

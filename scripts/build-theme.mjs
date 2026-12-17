@@ -8,12 +8,14 @@ if (!['red', 'blue'].includes(color)) {
 	throw new Error('请选择 red 或 blue')
 }
 
-// 将所选变量写入根节点，共用的组件规则只输出一次。
+// 内联色阶方法，让成品只依赖同级的 icons 目录。
 const source = new URL('../theme/', import.meta.url)
 const target = new URL(`../dist/${color}/`, import.meta.url)
 const variables = readFileSync(new URL(`var-${color}.less`, source), 'utf8')
+const palette = readFileSync(new URL('palette.less', source), 'utf8')
 const reset = readFileSync(new URL('element-plus.less', source), 'utf8')
-const theme = `:root {\n${variables.trimEnd().replace(/^/gm, '\t')}\n}\n${reset}`
+const theme =
+	variables.replace("@import './palette.less';", palette.trimEnd()) + reset
 const entry = new URL('element-plus.less', target)
 
 // 在写入前校验最终拼出的 Less，避免发布无法编译的主题。
