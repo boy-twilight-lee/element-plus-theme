@@ -90,7 +90,7 @@ import './styles/element-plus.less'
 | 表头、分隔线、行悬停         | `--app-table-header-bg`、`--app-table-border`、`--app-table-row-hover-bg` |
 | 分页禁用按钮                 | `--app-pagination-disabled-color`                                         |
 | 日期面板非当月文字、分隔线   | `--app-datepicker-off-text`、`--app-datepicker-divider`                   |
-| 警告消息图标                 | `--app-message-warning-color`                                             |
+| 消息和通知的警告图标         | `--app-message-warning-color`                                             |
 | 对话框、抽屉分隔线           | `--app-modal-divider`                                                     |
 
 ## 使用图标插槽
@@ -115,6 +115,10 @@ import './styles/element-plus.less'
 ```
 
 时间下拉的前置时钟、时分秒调整箭头和日历翻页箭头随主题生效，无需另写插槽。
+
+Message 和 Notification 共用成功、警告、错误、信息四种 18px 图标，Popconfirm 使用 16px 图标。可在 `theme/element-plus.less` 顶部的 `.feedback-icon` 混入中调整默认尺寸，或在调用时传入单独的尺寸。
+
+多行输入框使用框内字数统计。配合 `maxlength` 和 `show-word-limit` 使用，主题不额外处理框外计数或超长回填内容。
 
 分页器与日历共用 `icon-arrow.svg` 和 `icon-double-arrow.svg`。单箭头翻一页，悬停或用键盘聚焦省略号（`icon-more.svg`）时显示双箭头，每次翻动 `pager-count - 2` 页。数字输入框的上下箭头共用 `icon-number-arrow.svg`，通过旋转区分方向。
 

@@ -24,6 +24,29 @@
 		display: none;
 	}
 }
+.feedback-icon(@prefix; @size: 18px) {
+	font-size: @size;
+	each({
+		success: var(--el-color-success);
+		warning: var(--app-message-warning-color);
+		error: var(--el-color-error);
+		info: var(--el-color-info);
+	}, .(@color, @type) {
+		@asset: './icons/icon-message-@{type}.svg';
+		& when (@prefix = popconfirm) {
+			.popconfirm-@{type} {
+				color: @color;
+				.component-icon(@asset; overlay);
+			}
+		}
+		& when not (@prefix = popconfirm) {
+			&.@{prefix}--@{type} {
+				color: @color;
+				.component-icon(@asset; 1em);
+			}
+		}
+	});
+}
 .form-field-transition() {
 	transition:
 		box-shadow 0.15s,
@@ -46,9 +69,12 @@
 		}
 	}
 }
-.form-field-clear() {
+.form-field-clear(@margin: 2px; @direction: right) {
 	height: var(--app-form-field-icon-size);
 	width: var(--app-form-field-icon-size);
+	& when not (@margin = null) {
+		margin-@{direction}: @margin;
+	}
 	border-radius: 50%;
 	color: var(--el-text-color-placeholder);
 	.color-transition();
@@ -67,6 +93,10 @@
 .form-field-tag-colors() {
 	--el-tag-bg-color: var(--app-select-tag-bg);
 	--el-tag-text-color: var(--app-select-tag-text, var(--el-text-color-regular));
+}
+.form-field-disabled-tags() {
+	--app-select-tag-bg: var(--app-select-tag-disabled-bg);
+	--app-select-tag-text: var(--app-select-tag-disabled-text);
 }
 .form-field-tag() {
 	--el-tag-font-size: 14px;
@@ -130,7 +160,7 @@
 	--el-input-border-color: var(--app-form-field-border);
 	--el-input-hover-border-color: var(--el-color-primary);
 	--el-input-height: var(--app-form-field-height);
-	&:not(.is-disabled):not(.is-exceed) {
+	&:not(.is-disabled) {
 		.el-input__wrapper {
 			&.is-focus {
 				.form-field-focus();
@@ -140,7 +170,6 @@
 	.el-input__wrapper {
 		padding: 1px var(--app-form-field-padding-x);
 		.el-input__clear {
-			margin-right: 2px;
 			.form-field-clear();
 		}
 		.el-input__password {
@@ -183,8 +212,7 @@
 				}
 			}
 			.el-input__icon.clear-icon {
-				margin-left: 0;
-				.form-field-clear();
+				.form-field-clear(0; left);
 			}
 		}
 	}
@@ -202,30 +230,18 @@
 	--el-input-text-color: var(--el-text-color-primary);
 	--el-input-border-color: var(--app-form-field-border);
 	--el-input-hover-border-color: var(--el-color-primary);
-	&:not(.is-disabled):not(.is-exceed) {
+	&:not(.is-disabled) {
 		.el-textarea__inner {
 			&:hover {
-				border-color: var(--el-input-hover-border-color);
+				--el-input-border-color: var(--el-input-hover-border-color);
 			}
 			&:focus {
-				border-color: var(--el-color-primary);
+				--el-input-border-color: var(--el-color-primary);
 				box-shadow: var(--app-form-field-focus-shadow);
 			}
 		}
 	}
-	&:has(.el-input__count:not(.is-outside)) {
-		&:not(.is-exceed) {
-			.el-textarea__inner {
-				&:hover {
-					border-color: transparent;
-					outline-color: var(--el-input-hover-border-color);
-				}
-				&:focus {
-					border-color: transparent;
-					outline-color: var(--el-color-primary);
-				}
-			}
-		}
+	&:has(.el-input__count) {
 		.el-textarea__inner {
 			border-color: transparent;
 			border-bottom-width: @counter-height;
@@ -237,12 +253,6 @@
 				50%,
 				calc(100% - @counter-height - var(--app-form-field-icon-size) / 2 - 4px)
 			);
-		}
-		&.is-exceed {
-			.el-textarea__inner {
-				outline-color: var(--el-color-danger);
-				box-shadow: none;
-			}
 		}
 	}
 	.el-textarea__inner {
@@ -262,29 +272,17 @@
 		}
 	}
 	.el-textarea__clear,
-	.el-input__count:not(.is-outside) {
+	.el-input__count {
 		right: calc(var(--app-form-field-padding-x) + 1px);
 	}
 	.el-textarea__clear {
 		top: 50%;
-		.form-field-clear();
+		.form-field-clear(null);
 	}
 	.el-input__count {
-		&:not(.is-outside) {
-			bottom: @counter-bottom;
-			pointer-events: none;
-			line-height: @counter-line-height;
-		}
-		&.is-outside {
-			padding-top: 0;
-			line-height: 20px;
-		}
-	}
-	&.is-disabled {
-		--el-input-border-color: var(--el-disabled-border-color);
-		.el-textarea__inner {
-			box-shadow: none;
-		}
+		bottom: @counter-bottom;
+		pointer-events: none;
+		line-height: @counter-line-height;
 	}
 }
 .el-input-number {
@@ -307,7 +305,6 @@
 	.el-input-number__decrease,
 	.el-input-number__increase {
 		--el-text-color-regular: var(--el-text-color-secondary);
-		--el-disabled-text-color: rgba(var(--app-text-primary-rgb), 0.44);
 		width: 32px;
 	}
 	&:not(.is-controls-right) {
@@ -339,17 +336,6 @@
 			}
 		}
 	}
-	&.is-disabled {
-		.el-input-number__decrease,
-		.el-input-number__increase {
-			--el-fill-color-light: var(--el-disabled-bg-color);
-			cursor: not-allowed;
-			&,
-			&:hover {
-				color: var(--el-disabled-text-color);
-			}
-		}
-	}
 }
 .el-slider {
 	--el-slider-button-size: 16px;
@@ -359,9 +345,6 @@
 	--el-border-color-hover: var(--el-color-primary);
 	height: var(--app-form-field-height);
 	width: var(--app-form-field-height);
-	&.is-disabled {
-		--el-border-color: var(--app-form-field-disabled-border);
-	}
 	.el-color-picker__trigger {
 		background-color: var(--el-fill-color-blank);
 		border-radius: var(--el-border-radius-base);
@@ -425,26 +408,7 @@
 		flex: none;
 	}
 	.el-range__close-icon {
-		.form-field-clear();
-	}
-	&.is-disabled {
-		--el-input-border-color: var(--el-disabled-border-color);
-		--el-input-hover-border-color: var(--el-disabled-border-color);
-		.el-range-input {
-			--el-disabled-text-color: var(--el-text-color-regular);
-			--el-text-color-placeholder: var(--el-text-color-disabled);
-		}
-	}
-}
-.el-tag {
-	.el-tag__close {
-		--el-tag-hover-color: transparent;
-		&:hover {
-			color: var(--el-tag-text-color);
-		}
-		.el-icon {
-			.component-icon('./icons/icon-close.svg'; 10px);
-		}
+		.form-field-clear(null);
 	}
 }
 .el-select {
@@ -489,7 +453,6 @@
 				.form-field-arrow(var(--el-select-input-font-size));
 			}
 			&.el-select__clear {
-				margin-right: 2px;
 				.form-field-clear();
 			}
 		}
@@ -513,7 +476,6 @@
 				.form-field-arrow(var(--app-form-field-icon-size));
 			}
 			.icon-circle-close {
-				margin-right: 2px;
 				.form-field-clear();
 			}
 		}
@@ -532,29 +494,15 @@
 			}
 		}
 	}
-	&.is-disabled {
-		--app-select-tag-bg: var(--app-select-tag-disabled-bg);
-		--app-select-tag-text: var(--app-select-tag-disabled-text);
-	}
-}
-.el-cascader__collapse-tags {
-	.el-tag {
-		background-color: var(--el-tag-bg-color);
-		.form-field-tag();
-	}
 }
 .el-segmented {
 	--el-segmented-color: var(--el-text-color-regular);
 	--el-segmented-bg-color: var(--el-fill-color);
 	--el-segmented-item-selected-color: var(--el-color-primary);
 	--el-segmented-item-selected-bg-color: var(--el-color-white);
-	--el-segmented-item-selected-disabled-bg-color: var(
-		--el-segmented-item-selected-bg-color
-	);
 	--el-segmented-item-hover-color: var(--el-text-color-primary);
 	--el-segmented-item-hover-bg-color: var(--el-color-white);
 	--el-segmented-item-active-bg-color: var(--el-color-primary-light-9);
-	--el-segmented-item-disabled-color: var(--el-text-color-disabled);
 	vertical-align: middle;
 	&.el-segmented--large {
 		--el-segmented-padding: 3px;
@@ -571,9 +519,6 @@
 				padding: 0 10px;
 			}
 		}
-	}
-	&:not(:has(.el-segmented__item:not(.is-disabled))) {
-		--el-segmented-bg-color: var(--app-form-field-disabled-bg);
 	}
 	.el-segmented__group {
 		gap: 2px;
@@ -597,15 +542,69 @@
 			}
 			&.is-selected {
 				font-weight: 500;
-				&.is-disabled {
-					--el-segmented-item-selected-color: var(--el-color-primary-light-5);
-				}
 			}
 		}
 	}
 }
-each(input textarea input-number ~'range-editor.el-date-editor' select, .(@component) {
+@field-range-editor: ~'range-editor.el-date-editor';
+each(input textarea input-number @field-range-editor select cascader color-picker segmented radio checkbox, .(@component) {
 	.el-@{component} {
+		& when (@component = input), (@component = textarea), (@component = input-number), (@component = @field-range-editor) {
+			&.is-disabled {
+				--el-disabled-bg-color: var(--app-form-field-disabled-bg);
+				--el-disabled-border-color: var(--app-form-field-disabled-border);
+				--el-disabled-text-color: var(--el-text-color-disabled);
+				& when not (@component = @field-range-editor) {
+					--el-text-color-placeholder: var(--el-disabled-text-color);
+				}
+				& when (@component = textarea), (@component = @field-range-editor) {
+					--el-input-border-color: var(--el-disabled-border-color);
+				}
+				& when (@component = input) {
+					&:not(.el-date-editor),
+					&:has(.el-input__inner:placeholder-shown) {
+						--el-input-icon-color: var(--el-disabled-text-color);
+					}
+				}
+				& when (@component = input), (@component = textarea) {
+					.el-@{component}__inner {
+						& when (@component = textarea) {
+							box-shadow: none;
+						}
+						&:not(:placeholder-shown) {
+							--el-disabled-text-color: var(--el-input-text-color);
+						}
+					}
+				}
+				& when (@component = input-number) {
+					.el-input-number__decrease,
+					.el-input-number__increase {
+						--el-fill-color-light: var(--el-disabled-bg-color);
+						cursor: not-allowed;
+						&,
+						&:hover {
+							color: var(--el-disabled-text-color);
+						}
+					}
+				}
+				& when (@component = @field-range-editor) {
+					--el-input-hover-border-color: var(--el-disabled-border-color);
+					&:has(.el-range-input:not([value]), .el-range-input[value='']) {
+						--el-input-icon-color: var(--el-disabled-text-color);
+					}
+					.el-range-input {
+						--el-disabled-text-color: var(--el-text-color-regular);
+						--el-text-color-placeholder: var(--el-text-color-disabled);
+					}
+				}
+			}
+		}
+		& when (@component = input-number) {
+			.el-input-number__decrease,
+			.el-input-number__increase {
+				--el-disabled-text-color: rgba(var(--app-text-primary-rgb), 0.44);
+			}
+		}
 		& when (@component = select) {
 			--el-select-disabled-color: var(--el-text-color-disabled);
 			--el-select-disabled-border: var(--app-form-field-disabled-border);
@@ -613,8 +612,7 @@ each(input textarea input-number ~'range-editor.el-date-editor' select, .(@compo
 				&.is-disabled {
 					--el-fill-color-light: var(--app-form-field-disabled-bg);
 					--el-text-color-placeholder: var(--el-text-color-disabled);
-					--app-select-tag-bg: var(--app-select-tag-disabled-bg);
-					--app-select-tag-text: var(--app-select-tag-disabled-text);
+					.form-field-disabled-tags();
 					.el-select__selection {
 						.el-select__placeholder {
 							&:not(.is-transparent) {
@@ -625,24 +623,47 @@ each(input textarea input-number ~'range-editor.el-date-editor' select, .(@compo
 				}
 			}
 		}
-		& when not (@component = select) {
+		& when (@component = cascader) {
 			&.is-disabled {
-				--el-disabled-bg-color: var(--app-form-field-disabled-bg);
-				--el-disabled-border-color: var(--app-form-field-disabled-border);
-				--el-disabled-text-color: var(--el-text-color-disabled);
-				& when not (@component = ~'range-editor.el-date-editor') {
-					--el-text-color-placeholder: var(--el-disabled-text-color);
+				.form-field-disabled-tags();
+			}
+		}
+		& when (@component = color-picker) {
+			&.is-disabled {
+				--el-border-color: var(--app-form-field-disabled-border);
+			}
+		}
+		& when (@component = segmented) {
+			--el-segmented-item-selected-disabled-bg-color: var(--el-segmented-item-selected-bg-color);
+			--el-segmented-item-disabled-color: var(--el-text-color-disabled);
+			&:not(:has(.el-segmented__item:not(.is-disabled))) {
+				--el-segmented-bg-color: var(--app-form-field-disabled-bg);
+			}
+			.el-segmented__group {
+				.el-segmented__item {
+					&.is-selected.is-disabled {
+						--el-segmented-item-selected-color: var(--el-color-primary-light-5);
+					}
 				}
-				&:not(.el-date-editor),
-				&:has(.el-input__inner:placeholder-shown),
-				&:has(.el-range-input:not([value]), .el-range-input[value='']) {
-					--el-input-icon-color: var(--el-disabled-text-color);
-				}
-				& when (@component = input), (@component = textarea) {
-					.el-@{component}__inner {
-						&:not(:placeholder-shown) {
-							--el-disabled-text-color: var(--el-input-text-color);
+			}
+		}
+		& when (@component = radio) {
+			--el-text-color-placeholder: var(--el-text-color-disabled);
+		}
+		& when (@component = checkbox) {
+			--el-disabled-text-color: var(--el-text-color-disabled);
+		}
+		& when (@component = radio), (@component = checkbox) {
+			.el-@{component}__input {
+				&.is-disabled {
+					&:not(.is-checked, .is-indeterminate) {
+						.el-@{component}__inner {
+							background-color: var(--app-choice-disabled-bg);
 						}
+					}
+					&.is-checked,
+					&.is-indeterminate {
+						opacity: 0.4;
 					}
 				}
 			}
@@ -657,12 +678,8 @@ each(radio checkbox, .(@choice) {
 	}
 	.el-@{choice} {
 		--el-@{choice}-text-color: var(--el-text-color-primary);
-		& when (@choice = radio) {
-			--el-text-color-placeholder: var(--el-text-color-disabled);
-		}
 		& when (@choice = checkbox) {
 			--el-checkbox-border-radius: 4.5px;
-			--el-disabled-text-color: var(--el-text-color-disabled);
 		}
 		.el-@{choice}__input {
 			.el-@{choice}__inner {
@@ -678,19 +695,11 @@ each(radio checkbox, .(@choice) {
 				.el-@{choice}__inner {
 					box-shadow: inset 0 0 0 1.6px var(--app-choice-border);
 				}
-				&.is-disabled {
-					.el-@{choice}__inner {
-						background-color: var(--app-choice-disabled-bg);
-					}
-				}
 			}
 			&.is-checked,
 			&.is-indeterminate {
 				.el-@{choice}__inner {
 					background-color: var(--app-choice-color, var(--el-color-primary));
-				}
-				&.is-disabled {
-					opacity: 0.4;
 				}
 			}
 			&.is-checked {
@@ -1661,6 +1670,12 @@ each(radio checkbox, .(@choice) {
 			.form-field-tag-colors();
 		}
 	}
+	.el-cascader__collapse-tags {
+		.el-tag {
+			background-color: var(--el-tag-bg-color);
+			.form-field-tag();
+		}
+	}
 	&.el-select__popper,
 	&.el-cascader__dropdown {
 		--el-text-color-regular: var(--app-select-text);
@@ -1821,20 +1836,9 @@ each(radio checkbox, .(@choice) {
 		overflow-wrap: anywhere;
 		align-items: flex-start;
 		.el-popconfirm__icon {
-			margin: 1px 8px 0 0;
-			font-size: 20px;
+			margin: calc((var(--app-body-text-line-height) - 1em) / 2) 8px 0 0;
 			flex-shrink: 0;
-			each({
-				success: var(--el-color-success);
-				warning: var(--app-message-warning-color);
-				error: var(--el-color-error);
-				info: var(--el-color-info);
-			}, .(@color, @type) {
-				.popconfirm-@{type} {
-					color: @color;
-					.component-icon('./icons/icon-message-@{type}.svg'; overlay);
-				}
-			});
+			.feedback-icon(popconfirm; 16px);
 		}
 	}
 	.el-popconfirm__action {
@@ -1861,32 +1865,31 @@ each(radio checkbox, .(@choice) {
 		transform 0.22s cubic-bezier(0.22, 0.8, 0.32, 1);
 	gap: 6px;
 	.el-message__icon {
-		height: 20px;
-		width: 20px;
-		each(success warning error info, .(@type) {
-			&.el-message-icon--@{type} {
-				& when (@type = warning) {
-					color: var(--app-message-warning-color);
-				}
-				.component-icon('./icons/icon-message-@{type}.svg'; 20px);
-			}
-		});
+		.feedback-icon(el-message-icon);
 	}
 	.el-message__content {
 		line-height: var(--app-body-text-line-height);
 		color: var(--el-text-color-primary);
 	}
 }
-.el-empty {
-	--el-empty-fill-color-1: var(--el-fill-color-extra-light);
-	--el-empty-fill-color-2: var(--el-fill-color-lighter);
-	--el-empty-fill-color-3: var(--el-fill-color-light);
-	--el-empty-fill-color-4: var(--el-fill-color);
-	--el-empty-fill-color-5: var(--el-border-color-lighter);
-	--el-empty-fill-color-6: var(--el-fill-color-dark);
-	--el-empty-fill-color-7: var(--el-fill-color-darker);
-	--el-empty-fill-color-8: var(--app-form-field-border);
-	--el-empty-fill-color-9: var(--el-border-color-dark);
+.el-notification {
+	.el-notification__icon {
+		height: 1em;
+		width: 1em;
+		margin-top: calc((var(--el-notification-icon-size) - 1em) / 2);
+		.feedback-icon(el-notification);
+	}
+}
+.el-tag {
+	.el-tag__close {
+		--el-tag-hover-color: transparent;
+		&:hover {
+			color: var(--el-tag-text-color);
+		}
+		.el-icon {
+			.component-icon('./icons/icon-close.svg'; 10px);
+		}
+	}
 }
 .el-scrollbar {
 	--el-scrollbar-bg-color: var(--app-scrollbar-thumb-color);
