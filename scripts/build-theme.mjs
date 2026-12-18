@@ -2,10 +2,11 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import less from 'less'
 
-// 只允许发布仓库中维护的两套配色。
+// 限定可构建的主题，避免从参数读取任意路径。
 const color = process.argv[2]
-if (!['red', 'blue'].includes(color)) {
-	throw new Error('请选择 red 或 blue')
+const themes = ['red', 'blue', 'custom']
+if (!themes.includes(color)) {
+	throw new Error(`请选择主题（${themes.join('、')}）`)
 }
 
 // 内联色阶方法，让成品只依赖同级的 icons 目录。

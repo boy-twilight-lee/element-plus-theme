@@ -1,0 +1,65 @@
+@import './palette.less';
+.theme-custom() {
+	@theme-colors: {
+		theme-primary: #008060;
+		status-success: #40934a;
+		status-warning: #c87c11;
+		status-danger: #ca423a;
+		status-info: #657873;
+	};
+	--app-text-primary-rgb: 25, 43, 38;
+	--el-text-color-primary: rgb(var(--app-text-primary-rgb));
+	--el-text-color-regular: #415650;
+	--el-text-color-secondary: #657873;
+	--el-text-color-placeholder: #92a49f;
+	--el-text-color-disabled: #bdcbc7;
+	--el-bg-color-page: #f5f8f7;
+	--el-fill-color: #edf3f1;
+	--el-fill-color-light: var(--el-bg-color-page);
+	--el-fill-color-lighter: #f8fbfa;
+	--el-fill-color-extra-light: #fbfdfc;
+	--el-fill-color-dark: var(--el-border-color);
+	--el-fill-color-darker: var(--el-text-color-disabled);
+	--el-overlay-color-lighter: rgba(0, 0, 0, 0.6);
+	--el-border-color: #d9e3df;
+	--el-border-color-light: #e6eeeb;
+	--el-border-color-lighter: #eef4f2;
+	--el-border-color-extra-light: var(--el-bg-color-page);
+	--el-border-color-dark: var(--el-text-color-disabled);
+	--el-border-color-darker: var(--el-text-color-placeholder);
+	--el-border-radius-base: 8px;
+	--el-border-radius-small: 6px;
+	--el-transition-duration: 220ms;
+	--el-transition-duration-fast: 150ms;
+	--app-body-text-line-height: 22px;
+	--app-panel-shadow-rgb: var(--app-text-primary-rgb);
+	--app-form-field-height: 36px;
+	--app-form-field-padding-x: 12px;
+	--app-form-field-icon-size: 16px;
+	--app-form-field-border: var(--el-border-color);
+	--app-form-field-focus-shadow: 0 0 6px rgba(var(--el-color-primary-rgb), 0.5);
+	--app-form-field-disabled-bg: var(--el-bg-color-page);
+	--app-form-field-disabled-border: var(--el-border-color);
+	--app-choice-border: var(--el-text-color-disabled);
+	--app-choice-disabled-bg: var(--el-fill-color);
+	--app-select-text: var(--el-text-color-regular);
+	--app-select-tag-bg: var(--el-color-primary-light-9);
+	--app-select-tag-disabled-bg: #e2ebe8;
+	--app-select-tag-disabled-text: #5b706a;
+	--app-select-empty-color: var(--el-text-color-placeholder);
+	--app-option-hover-bg: var(--el-fill-color);
+	--app-option-selected-bg: var(--el-color-primary-light-9);
+	--app-table-header-bg: var(--el-bg-color-page);
+	--app-table-border: var(--el-border-color-light);
+	--app-table-row-hover-bg: var(--el-fill-color-lighter);
+	--app-pagination-disabled-color: var(--el-text-color-disabled);
+	--app-datepicker-off-text: var(--el-text-color-disabled);
+	--app-datepicker-divider: var(--el-border-color-light);
+	--app-message-warning-color: var(--el-color-warning);
+	--app-modal-divider: var(--el-border-color-light);
+	--app-scrollbar-thumb-color: var(--el-text-color-disabled);
+	.theme-palette(@theme-colors);
+}
+:root {
+	.theme-custom();
+}

@@ -223,6 +223,25 @@
 	--el-input-otp-font-size: var(--el-font-size-base);
 	--el-input-otp-gap: 8px;
 }
+.el-input-tag {
+	--el-border-color: var(--app-form-field-border);
+	--el-border-color-hover: var(--el-color-primary);
+	--el-input-tag-text-color: var(--el-text-color-primary);
+	--el-input-tag-mini-height: var(--app-form-field-height);
+	--el-input-tag-gap: 4px;
+	--el-input-tag-inner-padding: calc(var(--app-form-field-padding-x) - 8px);
+	padding-inline: 8px;
+	.form-field-transition();
+	.form-field-interaction(is-focused);
+	.el-input-tag__inner {
+		.el-tag--info.el-tag--light {
+			.form-field-tag();
+		}
+	}
+	.el-input-tag__clear {
+		.form-field-clear();
+	}
+}
 .el-textarea {
 	@counter-bottom: 8px;
 	@counter-line-height: 16px;
@@ -547,7 +566,7 @@
 	}
 }
 @field-range-editor: ~'range-editor.el-date-editor';
-each(input textarea input-number @field-range-editor select cascader color-picker segmented radio checkbox, .(@component) {
+each(input textarea input-number input-tag @field-range-editor select cascader color-picker segmented radio checkbox, .(@component) {
 	.el-@{component} {
 		& when (@component = input), (@component = textarea), (@component = input-number), (@component = @field-range-editor) {
 			&.is-disabled {
@@ -623,8 +642,13 @@ each(input textarea input-number @field-range-editor select cascader color-picke
 				}
 			}
 		}
-		& when (@component = cascader) {
+		& when (@component = input-tag), (@component = cascader) {
 			&.is-disabled {
+				& when (@component = input-tag) {
+					--el-fill-color-light: var(--app-form-field-disabled-bg);
+					--el-input-tag-disabled-border: var(--app-form-field-disabled-border);
+					--el-input-tag-placeholder-color: var(--el-text-color-disabled);
+				}
 				.form-field-disabled-tags();
 			}
 		}
@@ -1662,6 +1686,15 @@ each(radio checkbox, .(@choice) {
 						margin-left: 0;
 					}
 				}
+			}
+		}
+	}
+	.el-input-tag__input-tag-list {
+		gap: 4px;
+		.el-tag--info.el-tag--light {
+			.form-field-tag();
+			.el-tag__content {
+				text-overflow: ellipsis;
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 {
 	"name": "@boy-twilight-lee/element-plus-theme",
 	"version": "1.0.5",
-	"description": "Element Plus 红蓝双主题与组件预览",
+	"description": "Element Plus 红蓝主题、自定义主题与组件预览",
 	"type": "module",
 	"repository": "github:boy-twilight-lee/element-plus-theme",
 	"homepage": "https://boy-twilight-lee.github.io/element-plus-theme/",
@@ -10,9 +10,10 @@
 		"dev": "vite",
 		"build:red": "node scripts/build-theme.mjs red",
 		"build:blue": "node scripts/build-theme.mjs blue",
+		"build:custom": "node scripts/build-theme.mjs custom",
 		"typecheck": "vue-tsc --noEmit",
 		"build:preview": "pnpm typecheck && vite build",
-		"build": "pnpm build:red && pnpm build:blue && pnpm build:preview",
+		"build": "pnpm build:red && pnpm build:blue && pnpm build:custom && pnpm build:preview",
 		"preview": "vite preview"
 	},
 	"devDependencies": {

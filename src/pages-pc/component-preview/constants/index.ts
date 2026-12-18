@@ -1,16 +1,18 @@
 // 分段选择器的值同时用作本地保存的主题标识。
 export const THEME_OPTIONS = [
 	{ label: '红色', value: 'red' },
-	{ label: '蓝色', value: 'blue' }
+	{ label: '蓝色', value: 'blue' },
+	{ label: '自定义', value: 'custom' }
 ]
 // 预览主题单独持久化，首次访问默认使用红色。
 export const PREVIEW_THEME_CONFIG = {
 	storageKey: 'component-preview-theme',
 	initialValue: 'red',
-	// 空映射让 VueUse 只管理蓝色主题类，保留页面原有的 light 和 dark 类。
+	// 空映射让 VueUse 只管理蓝色和自定义主题类，保留页面原有的 light 和 dark 类。
 	modes: {
 		red: '',
 		blue: 'element-plus-theme-blue',
+		custom: 'element-plus-theme-custom',
 		light: '',
 		dark: ''
 	}
@@ -36,6 +38,7 @@ export const PREVIEW_GROUPS = [
 			{ id: 'textarea', label: '多行输入', name: 'Textarea' },
 			{ id: 'input-number', label: '数字输入', name: 'InputNumber' },
 			{ id: 'input-otp', label: '验证码输入', name: 'InputOtp' },
+			{ id: 'input-tag', label: '标签输入', name: 'InputTag' },
 			{ id: 'select', label: '选择器', name: 'Select' },
 			{ id: 'cascader', label: '级联选择器', name: 'Cascader' },
 			{ id: 'date-picker', label: '日期选择', name: 'DatePicker' },
@@ -55,6 +58,7 @@ export const PREVIEW_GROUPS = [
 		items: [
 			{ id: 'table', label: '表格', name: 'Table' },
 			{ id: 'pagination', label: '分页', name: 'Pagination' },
+			{ id: 'tag', label: '标签', name: 'Tag' },
 			{ id: 'tree', label: '树形控件', name: 'Tree' },
 			{ id: 'progress', label: '进度条', name: 'Progress' },
 			{ id: 'skeleton', label: '骨架屏', name: 'Skeleton' }
