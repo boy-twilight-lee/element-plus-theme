@@ -100,7 +100,6 @@
 }
 .form-field-tag() {
 	--el-tag-font-size: 14px;
-	--el-tag-border-radius: var(--el-border-radius-small);
 	height: 24px;
 	padding: 0 8px;
 	border: 0;
@@ -1914,6 +1913,7 @@ each(radio checkbox, .(@choice) {
 	}
 }
 .el-tag {
+	--el-tag-border-radius: var(--el-border-radius-small);
 	.el-tag__close {
 		--el-tag-hover-color: transparent;
 		&:hover {
