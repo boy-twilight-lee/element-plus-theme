@@ -1,18 +1,16 @@
 // 分段选择器的值同时用作本地保存的主题标识。
 export const THEME_OPTIONS = [
 	{ label: '红色', value: 'red' },
-	{ label: '蓝色', value: 'blue' },
-	{ label: '自定义', value: 'custom' }
+	{ label: '蓝色', value: 'blue' }
 ]
 // 预览主题单独持久化，首次访问默认使用红色。
 export const PREVIEW_THEME_CONFIG = {
 	storageKey: 'component-preview-theme',
 	initialValue: 'red',
-	// 空映射让 VueUse 只管理蓝色和自定义主题类，保留页面原有的 light 和 dark 类。
+	// 空映射让 VueUse 只管理蓝色主题类，保留页面原有的 light 和 dark 类。
 	modes: {
 		red: '',
 		blue: 'element-plus-theme-blue',
-		custom: 'element-plus-theme-custom',
 		light: '',
 		dark: ''
 	}

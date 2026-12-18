@@ -69,6 +69,10 @@ const activeItem = defineModel<PreviewItem>({ required: true })
 const compact = useMediaQuery('(max-width: 800px)')
 // 记住上次选择，在根节点同步预览卡片和挂载到 body 的浮层主题。
 const theme = useColorMode(PREVIEW_THEME_CONFIG)
+// 旧版保存的自定义主题已从演示页移除，恢复默认选项。
+if (!THEME_OPTIONS.some((option) => option.value === theme.value)) {
+	theme.value = PREVIEW_THEME_CONFIG.initialValue
+}
 </script>
 
 <style lang="less" scoped>

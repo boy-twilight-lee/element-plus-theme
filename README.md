@@ -63,8 +63,10 @@ theme-primary: #008060 #00664d #4da690 #80c0b0 #b3d9cf #cce6df #e6f2ef;
 
 三个主题共用[组件样式](theme/element-plus.less)和[图标目录](theme/icons/)。修改这两处会影响所有主题。
 
-### 3. 预览和打包
+### 3. 打包和验证
 
-1. 运行 `pnpm dev`，打开终端显示的地址，在预览页选择“自定义”。保存 `var-custom.less` 后，检查按钮悬停、输入框聚焦和标签禁用等状态。
-2. 运行 `pnpm build:custom`（也可使用 `pnpm build-custom`），在 `dist/custom/` 中得到 `element-plus.less` 和 `icons/`。
-3. 将这两项一起复制到业务项目，按[使用](#使用)中的顺序引入。需要分发 ZIP 时，将这两项放在压缩包根目录，保持相对路径不变。
+运行 `pnpm dev` 可在演示页切换红、蓝两套预设。自定义主题可在业务项目中验证。
+
+1. 运行 `pnpm build:custom`（也可使用 `pnpm build-custom`），在 `dist/custom/` 中得到 `element-plus.less` 和 `icons/`。
+2. 将这两项一起复制到业务项目，按[使用](#使用)中的顺序引入，检查按钮悬停、输入框聚焦和标签禁用等状态。
+3. 需要分发 ZIP 时，将这两项放在压缩包根目录，保持相对路径不变。
