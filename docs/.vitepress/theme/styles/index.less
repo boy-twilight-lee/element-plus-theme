@@ -1,11 +1,40 @@
 :root {
 	--vp-layout-max-width: 100vw;
 	--vp-sidebar-width: 260px;
-	--vp-sidebar-bg-color: #fff;
-	--vp-c-brand-1: #165dff;
-	--vp-c-brand-2: #0e42d2;
-	--vp-c-divider: #e4e7ed;
-	--vp-c-gutter: #e4e7ed;
+	--vp-c-white: var(--el-color-white);
+	--vp-c-black: var(--el-color-black);
+	--vp-c-bg: var(--el-bg-color);
+	--vp-c-bg-alt: var(--el-bg-color-page);
+	--vp-c-bg-elv: var(--el-bg-color-overlay);
+	--vp-c-bg-soft: var(--el-fill-color-light);
+	--vp-sidebar-bg-color: var(--el-bg-color);
+	--vp-backdrop-bg-color: var(--el-overlay-color-lighter);
+	--vp-c-border: var(--el-border-color-dark);
+	--vp-c-divider: var(--el-border-color);
+	--vp-c-gutter: var(--el-border-color);
+	--vp-c-text-1: var(--el-text-color-primary);
+	--vp-c-text-2: var(--el-text-color-regular);
+	--vp-c-text-3: var(--el-text-color-secondary);
+	--vp-c-default-1: var(--el-fill-color-darker);
+	--vp-c-default-2: var(--el-fill-color-dark);
+	--vp-c-default-3: var(--el-fill-color);
+	--vp-c-default-soft: var(--el-fill-color-light);
+	--vp-c-brand-1: var(--el-color-primary);
+	--vp-c-brand-2: var(--el-color-primary-dark-2);
+	--vp-c-brand-3: var(--el-color-primary);
+	--vp-c-brand-soft: var(--app-option-selected-bg);
+	--vp-code-bg: var(--vp-c-brand-soft);
+	--vp-local-search-result-selected-bg: var(--app-option-selected-bg);
+	--shiki-foreground: var(--el-text-color-primary);
+	--shiki-token-comment: var(--el-text-color-secondary);
+	--shiki-token-keyword: var(--el-color-primary);
+	--shiki-token-function: var(--el-color-primary-dark-2);
+	--shiki-token-parameter: var(--el-text-color-regular);
+	--shiki-token-constant: var(--el-color-info-dark-2);
+	--shiki-token-string: var(--el-color-success-dark-2);
+	--shiki-token-string-expression: var(--el-color-success-dark-2);
+	--shiki-token-punctuation: var(--el-text-color-regular);
+	--shiki-token-link: var(--el-color-primary);
 }
 body {
 	min-width: min(320px, 100%);
@@ -26,7 +55,7 @@ body {
 			}
 		}
 	}
-	@media (max-width: 359px) {
+	@media (max-width: 399px) {
 		.VPNavBarTitle {
 			.title {
 				span {
@@ -40,7 +69,7 @@ body {
 		padding-left: 24px;
 		border-right: 1px solid var(--vp-c-divider);
 		scrollbar-width: thin;
-		scrollbar-color: #d7dbe2 transparent;
+		scrollbar-color: var(--app-scrollbar-thumb-color) transparent;
 		.curtain {
 			margin-right: -24px;
 			margin-left: -24px;
@@ -58,7 +87,7 @@ body {
 					& > .item {
 						.text {
 							font-weight: 400;
-							color: #86909c;
+							color: var(--el-text-color-secondary);
 						}
 					}
 				}
@@ -73,21 +102,21 @@ body {
 							font-weight: 400;
 						}
 						&:hover {
-							background: #f7f8fa;
+							background: var(--app-option-hover-bg);
 						}
 					}
 					&:not(.is-active) {
 						.link {
 							&:not(:hover) {
 								.text {
-									color: #1d2939;
+									color: var(--el-text-color-primary);
 								}
 							}
 						}
 					}
 					&.is-active {
 						.link {
-							background: #f2f3f5;
+							background: var(--app-option-selected-bg);
 						}
 					}
 				}
@@ -95,6 +124,12 @@ body {
 		}
 	}
 	.VPDoc.has-aside {
+		.outline-link {
+			&:hover,
+			&.active {
+				color: var(--el-color-primary);
+			}
+		}
 		.content-container {
 			max-width: 1000px;
 		}

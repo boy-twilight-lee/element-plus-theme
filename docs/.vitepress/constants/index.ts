@@ -1,16 +1,16 @@
-// 主题切换按钮的值同时用作本地保存的主题标识。
-export const THEME_OPTIONS = [
-	{ label: '红色', value: 'red' },
-	{ label: '蓝色', value: 'blue' }
-] as const
-// 预览主题单独持久化，首次访问默认使用红色。
+// 分段控制器的选项值同时用作本地保存的主题标识。
+export const THEME_OPTIONS: { label: string; value: 'blue' | 'red' }[] = [
+	{ label: '蓝色', value: 'blue' },
+	{ label: '红色', value: 'red' }
+]
+// 文档和组件共用主题，首次访问默认选中第一项。
 export const PREVIEW_THEME_CONFIG = {
 	storageKey: 'component-preview-theme',
-	initialValue: 'red' as 'red' | 'blue',
-	// 空映射让 VueUse 只管理蓝色主题类，保留页面原有的 light 和 dark 类。
+	initialValue: THEME_OPTIONS[0].value,
+	// 蓝色由根样式提供，VueUse 只需管理红色主题类。
 	modes: {
-		red: '',
-		blue: 'element-plus-theme-blue',
+		blue: '',
+		red: 'element-plus-theme-red',
 		light: '',
 		dark: ''
 	}

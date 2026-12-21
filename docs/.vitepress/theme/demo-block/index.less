@@ -3,7 +3,7 @@
 	.demo-stage {
 		overflow-x: auto;
 		padding: 48px;
-		border: 1px solid #e4e7ed;
+		border: 1px solid var(--el-border-color);
 		border-radius: 2px;
 		line-height: 1.5;
 		color: var(--el-text-color-regular);
@@ -25,9 +25,9 @@
 		button {
 			height: 28px;
 			width: 28px;
-			border: 1px solid #e1e5eb;
+			border: 1px solid var(--el-border-color);
 			border-radius: 50%;
-			color: #566072;
+			color: var(--el-text-color-regular);
 			transition:
 				background-color 150ms,
 				color 150ms;
@@ -36,9 +36,9 @@
 			justify-content: center;
 			&:hover,
 			&.active {
-				background: #232933;
-				border-color: #232933;
-				color: white;
+				background: var(--el-color-primary);
+				border-color: var(--el-color-primary);
+				color: var(--el-color-white);
 			}
 			svg {
 				height: 14px;
