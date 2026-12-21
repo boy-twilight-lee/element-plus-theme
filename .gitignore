@@ -3,4 +3,6 @@ dist/
 *.tgz
 *.local
 site/
+docs/.vitepress/cache/
+docs/.vitepress/.temp/
 *.zip

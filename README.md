@@ -67,6 +67,12 @@ theme-primary: #008060 #00664d #4da690 #80c0b0 #b3d9cf #cce6df #e6f2ef;
 
 运行 `pnpm dev` 可在演示页切换红、蓝两套预设。自定义主题可在业务项目中验证。
 
-1. 运行 `pnpm build:custom`（也可使用 `pnpm build-custom`），在 `dist/custom/` 中得到 `element-plus.less` 和 `icons/`。
+1. 运行 `pnpm build:custom`，在 `dist/custom/` 中得到 `element-plus.less` 和 `icons/`。
 2. 将这两项一起复制到业务项目，按[使用](#使用)中的顺序引入，检查按钮悬停、输入框聚焦和标签禁用等状态。
 3. 需要分发 ZIP 时，将这两项放在压缩包根目录，保持相对路径不变。
+
+## 维护演示站
+
+演示站使用 VitePress。运行 `pnpm dev` 后打开终端显示的 `/element-plus-theme/` 地址。使用 `pnpm build:preview` 检查类型并生成静态站点，运行 `pnpm preview` 查看构建结果。GitHub Pages 发布 `site/`，主题包仍输出到 `dist/`。
+
+每个组件对应 `docs/` 下的一篇 Markdown，首页示例见 [按钮](docs/index.md)。在 `<demo-block>` 内直接写 Vue 模板，页面共用的状态、事件和具名导入放在文末的 `<script setup lang="ts">` 中。构建时会为每组示例生成可展开、复制的 Vue 源码。新增组件页时，在[组件目录](docs/.vitepress/constants/index.ts)中登记文件名和中英文名称。

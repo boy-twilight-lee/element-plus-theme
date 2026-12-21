@@ -9,8 +9,15 @@
 		"isolatedModules": true,
 		"types": ["vite/client", "element-plus/global", "node"],
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": ["./docs/.vitepress/*"]
 		}
 	},
-	"include": ["src/**/*.vue", "src/**/*.ts", "vite.config.ts"]
+	"vueCompilerOptions": {
+		"vitePressExtensions": [".md"]
+	},
+	"include": [
+		"docs/*.md",
+		"docs/.vitepress/**/*.vue",
+		"docs/.vitepress/**/*.ts"
+	]
 }
